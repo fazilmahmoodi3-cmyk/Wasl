@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#075e54">
+  <title>Wasl | پیام‌رسان</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">W</span><div><b>Wasl</b><small>پیام‌رسان شما</small></div></div>
+      <div id="userBadge" class="user-badge hidden"></div>
+    </header>
+
+    <section id="loginView" class="card login-card">
+      <h1>به Wasl خوش آمدید</h1>
+      <p class="muted">برای ورود، شماره تماس خود را با کد کشور وارد کنید.</p>
+      <label for="phone">شماره تماس</label>
+      <input id="phone" type="tel" placeholder="+937XXXXXXXX" autocomplete="tel">
+      <div id="recaptcha-container"></div>
+      <button id="sendCodeBtn" class="primary">ارسال کد تأیید</button>
+      <div id="codeArea" class="hidden">
+        <label for="smsCode">کد پیامک‌شده</label>
+        <input id="smsCode" inputmode="numeric" placeholder="کد تأیید">
+        <button id="verifyCodeBtn" class="primary">تأیید و ورود</button>
+      </div>
+      <p id="loginStatus" class="status" aria-live="polite"></p>
+      <p class="tiny">برای کارکرد ورود پیامکی، تنظیمات Firebase باید تکمیل شده باشد.</p>
+    </section>
+
+    <section id="appView" class="app-layout hidden">
+      <aside class="sidebar">
+        <div class="section-title"><h2>گفتگوها</h2><button id="profileBtn" class="icon-btn" title="پروفایل">⚙</button></div>
+        <div class="search-row"><input id="searchPhone" type="tel" placeholder="شماره تماس با کد کشور"><button id="findUserBtn">یافتن</button></div>
+        <p id="searchStatus" class="tiny"></p>
+        <div id="chatList" class="chat-list"><p class="muted pad">هنوز گفتگویی ندارید.</p></div>
+        <div class="sidebar-bottom">
+          <button id="storiesBtn" class="secondary">استوری‌ها</button>
+          <button id="logoutBtn" class="secondary">خروج</button>
+        </div>
+      </aside>
+
+      <section class="conversation">
+        <div id="emptyChat" class="empty-state"><div class="empty-icon">✉</div><h2>یک گفتگو را انتخاب کنید</h2><p>برای شروع، شماره تماس شخص موردنظر را جستجو کنید.</p></div>
+        <div id="chatPanel" class="hidden chat-panel">
+          <div class="chat-head">
+            <div><b id="chatTitle">گفتگو</b><small id="chatSubtitle" class="muted"></small></div>
+            <div class="head-actions"><button id="callBtn" class="icon-btn" title="تماس صوتی">☎</button></div>
+          </div>
+          <div id="messages" class="messages"></div>
+          <div class="composer">
+            <input id="messageInput" type="text" placeholder="پیام بنویسید..." maxlength="3000">
+            <button id="sendBtn" class="primary">ارسال</button>
+            <button id="voiceBtn" class="secondary" title="ضبط پیام صوتی">🎙</button>
+          </div>
+          <p id="chatStatus" class="tiny status"></p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="profileDialog" class="modal">
+    <form method="dialog" class="modal-head"><h2>پروفایل من</h2><button class="icon-btn">✕</button></form>
+    <label for="displayName">نام نمایشی</label><input id="displayName" maxlength="40" placeholder="نام شما">
+    <label for="about">درباره من</label><input id="about" maxlength="100" placeholder="چند کلمه درباره خودتان">
+    <button id="saveProfileBtn" class="primary">ذخیره پروفایل</button>
+    <p id="profileStatus" class="tiny"></p>
+  </dialog>
+
+  <dialog id="storiesDialog" class="modal">
+    <form method="dialog" class="modal-head"><h2>استوری‌ها</h2><button class="icon-btn">✕</button></form>
+    <label for="storyText">متن استوری</label><textarea id="storyText" maxlength="500" rows="3" placeholder="چه خبر؟"></textarea>
+    <button id="postStoryBtn" class="primary">انتشار استوری</button>
+    <div id="storyFeed" class="story-feed"></div>
+    <p class="tiny">استوری‌های متنی نمونه‌اند و پس از ۲۴ ساعت از نمایش حذف می‌شوند.</p>
+  </dialog>
+
+  <div id="callOverlay" class="call-overlay hidden">
+    <div class="call-card"><h2 id="callTitle">تماس صوتی</h2><p id="callInfo">در حال آماده‌سازی تماس...</p>
+      <button id="answerCallBtn" class="primary hidden">پاسخ دادن</button>
+      <button id="hangupBtn" class="danger">پایان تماس</button>
+    </div>
+  </div>
+  <audio id="remoteAudio" autoplay></audio>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
